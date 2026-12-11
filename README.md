@@ -1,2 +1,70 @@
-# komojineta-font
-大体の文字が小文字になるネタフォントです
+# Komoji Neta(こもじネタ) v1.0
+
+全部の文字が「なぜか小さい」ネタフォントです。
+ひらがな・カタカナ・英数字・記号(スペース含む)を、小書き仮名くらいのサイズに縮めて左下に寄せています。
+さらに、**もっと小さい「小文字版」**を全文字ぶん用意しました(`か`や`さ`の小文字は本来Unicodeに無いので、フォント側で作っています)。
+
+An experimental joke font where every kana / Latin letter / digit / symbol is drawn at "small kana" size,
+with an even smaller second tier ("komoji") for every character.
+
+> 漢字は対象外です(元のサイズのまま)。
+> **スマホ・タイピングアプリでの動作は未検証です。** 下の「使える場所」を参照してください。
+
+## 二段構造
+
+| 段 | 倍率(元フォント比) | 出し方 |
+|---|---|---|
+| 標準 | 0.70 | 普通に入力した文字がそのまま小さくなる |
+| 小文字 | 0.48 | OpenType機能 `smcp`(`ss01` / `c2sc` / `sinf` でも可)、または私用領域 U+E000〜E179 |
+
+```css
+@font-face { font-family: "Komoji Neta"; src: url("fonts/KomojiNeta.woff2") format("woff2"); }
+.k  { font-family: "Komoji Neta"; }
+.ks { font-family: "Komoji Neta"; font-feature-settings: "smcp"; }  /* 全部を小文字版に */
+```
+
+OpenType機能が使えない場所では、私用領域の文字として直接入力できます。
+
+```
+echo 'こんにちは ABC' | python3 tools/to_komoji.py
+```
+
+対応表は `fonts/pua_map.json`(通常の文字 → 小文字版のコードポイント)です。
+
+## ファイル
+
+| ファイル | 用途 |
+|---|---|
+| `fonts/KomojiNeta.ttf` | 本体(TrueType)。PC・Android・iPhoneのフォント導入アプリ向け |
+| `fonts/KomojiNeta.woff2` / `.woff` | Webフォント用 |
+| `fonts/pua_map.json` | 小文字版(私用領域)の対応表 |
+| `web/demo.html` | 動作確認ページ(フォント埋め込み済み・単体で開ける) |
+| `web/compare15pt.html` | 15pt指定で通常フォントと見比べるページ |
+| `build.py` / `build_formats.py` / `scripts/make_demo.py` | ビルドスクリプト(フォント・WOFF/WOFF2・デモ) |
+| `tools/to_komoji.py` | テキストを小文字版(私用領域)に変換 |
+
+## 使える場所(目安・実機での確認はこれから)
+
+- **PC(Windows / macOS / Linux)**: `.ttf` をインストールするだけです。
+- **Android**: `.ttf` を受け付けるフォント変更アプリ・ランチャー・メーカー純正のフォント機能を使います。機種や端末のバージョンで可否が違い、APK形式でしか受け付けない機能もあります。
+- **iPhone / iPad**: フォント導入アプリ経由で `.ttf` を構成プロファイルとして入れる方式が一般的です。システム全体のフォントは変わらず、対応アプリ内でのみ使えます。
+- **タイピングアプリ・ワープロ**: アプリがフォントの読み込みと `smcp` に対応しているかによります。`smcp` が効かないアプリでは、`tools/to_komoji.py` で作った私用領域の文字を使ってください。
+
+OpenType(`.otf`、CFFアウトライン)は作っていません。TrueTypeアウトラインのままです。
+
+## ビルド
+
+```sh
+pip install fonttools brotli
+sh scripts/fetch_base.sh          # ベースフォントの取得
+python3 build.py                  # fonts/KomojiNeta.ttf を生成
+python3 build_formats.py          # WOFF / WOFF2 を生成
+python3 scripts/make_demo.py      # web/ のデモページを生成
+python3 build.py --s1 0.8 --s2 0.6   # 倍率を変えて作り直す(「っ」サイズ寄り)
+```
+
+## ライセンス
+
+ベースは [M PLUS 1p](https://github.com/google/fonts/tree/main/ofl/mplus1p)(Copyright 2016 The M+ Project Authors)で、
+SIL Open Font License 1.1 のもとで改変・再配布しています。このフォントも同じ OFL 1.1 です(`LICENSE-OFL.txt`)。
+ビルドスクリプトのコードも自由に使ってください。
