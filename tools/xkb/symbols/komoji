@@ -1,0 +1,55 @@
+// Komoji Neta: JIS配列の ¥| キーを「小文字モード」切り替えキーにする(Linux / xkb)
+//   ¥ キー ......... 通常 ⇄ 小文字 を切り替え(Shift+¥ は | )
+//   ろ \_ キー ...... そのまま( \ と _ )
+// 小文字モードでは a-z / 0-9 が私用領域 U+E041〜 / U+E010〜(font/pua_map.json)になる。
+// 使い方は YENKEY.md を参照。表示には Komoji Neta フォントが必要。
+
+default partial alphanumeric_keys
+xkb_symbols "normal" {
+    include "jp"
+    name[Group1] = "Japanese (Komoji: normal)";
+    key <AE13> { type = "TWO_LEVEL", symbols[Group1] = [ ISO_Next_Group, bar ] };
+};
+
+partial alphanumeric_keys
+xkb_symbols "small" {
+    include "jp"
+    name[Group1] = "Japanese (Komoji: small)";
+    key <AE13> { type = "TWO_LEVEL", symbols[Group1] = [ ISO_Next_Group, bar ] };
+    key <AD01> {[ UE051, Q ]};
+    key <AD02> {[ UE057, W ]};
+    key <AD03> {[ UE045, E ]};
+    key <AD04> {[ UE052, R ]};
+    key <AD05> {[ UE054, T ]};
+    key <AD06> {[ UE059, Y ]};
+    key <AD07> {[ UE055, U ]};
+    key <AD08> {[ UE049, I ]};
+    key <AD09> {[ UE04F, O ]};
+    key <AD10> {[ UE050, P ]};
+    key <AC01> {[ UE041, A ]};
+    key <AC02> {[ UE053, S ]};
+    key <AC03> {[ UE044, D ]};
+    key <AC04> {[ UE046, F ]};
+    key <AC05> {[ UE047, G ]};
+    key <AC06> {[ UE048, H ]};
+    key <AC07> {[ UE04A, J ]};
+    key <AC08> {[ UE04B, K ]};
+    key <AC09> {[ UE04C, L ]};
+    key <AB01> {[ UE05A, Z ]};
+    key <AB02> {[ UE058, X ]};
+    key <AB03> {[ UE043, C ]};
+    key <AB04> {[ UE056, V ]};
+    key <AB05> {[ UE042, B ]};
+    key <AB06> {[ UE04E, N ]};
+    key <AB07> {[ UE04D, M ]};
+    key <AE01> {[ UE011, exclam ]};
+    key <AE02> {[ UE012, quotedbl ]};
+    key <AE03> {[ UE013, numbersign ]};
+    key <AE04> {[ UE014, dollar ]};
+    key <AE05> {[ UE015, percent ]};
+    key <AE06> {[ UE016, ampersand ]};
+    key <AE07> {[ UE017, apostrophe ]};
+    key <AE08> {[ UE018, parenleft ]};
+    key <AE09> {[ UE019, parenright ]};
+    key <AE10> {[ UE010 ]};
+};

@@ -78,6 +78,23 @@ SIL Open Font License 1.1 のもとで改変・再配布しています。この
 
 `xa` `xtu` `xya` などは標準のまま(ぁ っ ゃ)です。`lka` は標準の ヵ から ゕ に変わります。
 
+大文字(通常サイズ)は Shift を押したまま打ちます。`KA` でひらがな、`QKA` でカタカナです。事前にプロパティの「シフトキーでの入力切替」を「オフ」にしてください。CSSでは `font-feature-settings: "ss02"` です。
+
+Shift を押したまま小文字の打ち方(`LKA`)をすると、標準サイズになります(カタカナは `XKA`)。
+
+変換だけなら、文章をコピーしてから次を実行します(`small` / `std` / `big`)。結果はクリップボードに入ります。
+
+| OS | コマンド |
+|---|---|
+| Windows | `powershell -ExecutionPolicy Bypass -File convert\windows.ps1 small` |
+| macOS | `osascript -l JavaScript convert/mac.js small` |
+| Linux | `python3 convert/linux.py small` |
+| Android (Termux) | `sh convert/android.sh small` |
+
+打った文字をその場で変換する方法は [HOTKEY.md](HOTKEY.md) にあります。
+
+半角英数の小文字は、JISキーボードの ¥ キーを切り替えキーにして直接打てます([YENKEY.md](YENKEY.md): Windows / macOS / Linux / iPhone)。
+
 漢字は小文字にしません。
 
 1. プロパティ → 一般 → ローマ字テーブル「編集」→ 編集 → エクスポート(例: `current.txt`)

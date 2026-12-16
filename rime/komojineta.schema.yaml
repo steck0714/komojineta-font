@@ -1,0 +1,18 @@
+schema:
+  schema_id: komojineta
+  name: KomojiNeta
+  version: "1.0"
+  description: 英数字と記号を大・中・小で直接入力する(Ctrl+. で切り替え)
+
+switches:
+  - options: [km_small, km_mid, km_big]
+    states: [小, 中, 大]
+    reset: 0
+
+engine:
+  processors:
+    - lua_processor@*komojineta
+  segmentors:
+    - fallback_segmentor
+  translators:
+    - echo_translator
