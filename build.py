@@ -12,12 +12,12 @@ from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--base', default='src/MPLUS1p-Regular.ttf')
-ap.add_argument('--out', default='fonts')
+ap.add_argument('--out', default='font')
 ap.add_argument('--s1', type=float, default=0.70, help='標準サイズの倍率')
 ap.add_argument('--s2', type=float, default=0.48, help='小文字の倍率')
 ap.add_argument('--ybase', type=float, default=-120, help='縮小の基準線(これより下は動かない)')
 ap.add_argument('--name', default='Komoji Neta')
-ap.add_argument('--version', default='1.000', help='フォントのバージョン')
+ap.add_argument('--version', default='1.100', help='フォントのバージョン')
 a = ap.parse_args()
 S1, S2, YB = a.s1, a.s2, a.ybase
 

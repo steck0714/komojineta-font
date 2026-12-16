@@ -1,0 +1,27 @@
+# 小文字の入力表
+
+各マスは「文字: ひらがな / カタカナ」の打ち方です。表の文字は見出し用で、元の大きさで書いています。
+
+| 行 | あ段 | い段 | う段 | え段 | お段 |
+|---|---|---|---|---|---|
+| あ | あ: `la` / F7※ | い: `li` / F7※ | う: `lu` / F7※ | え: `le` / F7※ | お: `lo` / F7※ |
+| か | か: `lka` / `xka` | き: `lki` / `xki` | く: `lku` / `xku` | け: `lke` / `xke` | こ: `lko` / `xko` |
+| さ | さ: `lsa` / `xsa` | し: `lsi` / `xsi` | す: `lsu` / `xsu` | せ: `lse` / `xse` | そ: `lso` / `xso` |
+| た | た: `lta` / `xta` | ち: `lti` / `xti` | つ: `ltu` / F7※ | て: `lte` / `xte` | と: `lto` / `xto` |
+| な | な: `lna` / `xna` | に: `lni` / `xni` | ぬ: `lnu` / `xnu` | ね: `lne` / `xne` | の: `lno` / `xno` |
+| は | は: `lha` / `xha` | ひ: `lhi` / `xhi` | ふ: `lhu` / `xhu` | へ: `lhe` / `xhe` | ほ: `lho` / `xho` |
+| ま | ま: `lma` / `xma` | み: `lmi` / `xmi` | む: `lmu` / `xmu` | め: `lme` / `xme` | も: `lmo` / `xmo` |
+| や | や: `lya` / F7※ |  | ゆ: `lyu` / F7※ |  | よ: `lyo` / F7※ |
+| ら | ら: `lra` / `xra` | り: `lri` / `xri` | る: `lru` / `xru` | れ: `lre` / `xre` | ろ: `lro` / `xro` |
+| わ | わ: `lwa` / F7※ | ゐ: `lwi` / `xwi` |  | ゑ: `lwe` / `xwe` | を: `lwo` / `xwo` |
+| ん | ん: `lnn` / `xnn` |  |  |  |  |
+| が | が: `lga` / `xga` | ぎ: `lgi` / `xgi` | ぐ: `lgu` / `xgu` | げ: `lge` / `xge` | ご: `lgo` / `xgo` |
+| ざ | ざ: `lza` / `xza` | じ: `lzi` / `xzi` | ず: `lzu` / `xzu` | ぜ: `lze` / `xze` | ぞ: `lzo` / `xzo` |
+| だ | だ: `lda` / `xda` | ぢ: `ldi` / `xdi` | づ: `ldu` / `xdu` | で: `lde` / `xde` | ど: `ldo` / `xdo` |
+| ば | ば: `lba` / `xba` | び: `lbi` / `xbi` | ぶ: `lbu` / `xbu` | べ: `lbe` / `xbe` | ぼ: `lbo` / `xbo` |
+| ぱ | ぱ: `lpa` / `xpa` | ぴ: `lpi` / `xpi` | ぷ: `lpu` / `xpu` | ぺ: `lpe` / `xpe` | ぽ: `lpo` / `xpo` |
+| ゔ |  |  | ゔ: `lvu` / `xvu` |  |  |
+
+※ `l` で打ったあと F7 でカタカナにします(全角カタカナ入力モードでも打てます)。`xa` `xtu` などは標準のまま ぁ っ です。
+
+別の打ち方: し `lshi`、ち `lchi`、つ `ltsu`、ふ `lfu`、じ `lji`(カタカナは `l` を `x` に。つ は F7)。

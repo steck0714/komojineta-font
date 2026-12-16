@@ -29,15 +29,15 @@ OpenType機能が使えない場所では、私用領域の文字として直接
 echo 'こんにちは ABC' | python3 tools/to_komoji.py
 ```
 
-対応表は `fonts/pua_map.json`(通常の文字 → 小文字版のコードポイント)です。
+対応表は `font/pua_map.json`(通常の文字 → 小文字版のコードポイント)です。
 
 ## ファイル
 
 | ファイル | 用途 |
 |---|---|
-| `fonts/KomojiNeta.ttf` | 本体(TrueType)。PC・Android・iPhoneのフォント導入アプリ向け |
-| `fonts/KomojiNeta.woff2` / `.woff` | Webフォント用 |
-| `fonts/pua_map.json` | 小文字版(私用領域)の対応表 |
+| `font/KomojiNeta.ttf` | 本体(TrueType)。PC・Android・iPhoneのフォント導入アプリ向け |
+| `font/KomojiNeta.woff2` / `.woff` | Webフォント用 |
+| `font/pua_map.json` | 小文字版(私用領域)の対応表 |
 | `web/demo.html` | 動作確認ページ(フォント埋め込み済み・単体で開ける) |
 | `web/compare15pt.html` | 15pt指定で通常フォントと見比べるページ |
 | `build.py` / `build_formats.py` / `scripts/make_demo.py` | ビルドスクリプト(フォント・WOFF/WOFF2・デモ) |
@@ -57,7 +57,7 @@ OpenType(`.otf`、CFFアウトライン)は作っていません。TrueTypeア�
 ```sh
 pip install fonttools brotli
 sh scripts/fetch_base.sh          # ベースフォントの取得
-python3 build.py                  # fonts/KomojiNeta.ttf を生成
+python3 build.py                  # font/KomojiNeta.ttf を生成
 python3 build_formats.py          # WOFF / WOFF2 を生成
 python3 scripts/make_demo.py      # web/ のデモページを生成
 python3 build.py --s1 0.8 --s2 0.6   # 倍率を変えて作り直す(「っ」サイズ寄り)
@@ -68,3 +68,20 @@ python3 build.py --s1 0.8 --s2 0.6   # 倍率を変えて作り直す(「っ」�
 ベースは [M PLUS 1p](https://github.com/google/fonts/tree/main/ofl/mplus1p)(Copyright 2016 The M+ Project Authors)で、
 SIL Open Font License 1.1 のもとで改変・再配布しています。このフォントも同じ OFL 1.1 です(`LICENSE-OFL.txt`)。
 ビルドスクリプトのコードも自由に使ってください。
+
+## タイピングで小文字を打つ(Google日本語入力 / Mozc)
+
+| 打ち方 | 出る文字 |
+|---|---|
+| `l` + ローマ字(`lka` `lko`) | ひらがなの小文字 |
+| `x` + ローマ字(`xka` `xko`) | カタカナの小文字 |
+
+`xa` `xtu` `xya` などは標準のまま(ぁ っ ゃ)です。`lka` は標準の ヵ から ゕ に変わります。
+
+漢字は小文字にしません。
+
+1. プロパティ → 一般 → ローマ字テーブル「編集」→ 編集 → エクスポート(例: `current.txt`)
+2. `python3 tools/make_romaji_table.py current.txt`
+3. 同じ画面で `ime/merged.txt` をインポート
+
+`ime/komoji_romaji.txt` は追加分だけのファイルです。これだけをインポートすると通常のローマ字入力が消えるので、手順どおり合体させてください。

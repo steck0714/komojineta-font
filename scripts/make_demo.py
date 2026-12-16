@@ -1,27 +1,27 @@
 #!/usr/bin/env python3
-"""fonts/KomojiNeta.ttf を埋め込んだ単体動作のデモ(web/demo.html, web/compare15pt.html)を作る。"""
+"""font/KomojiNeta.ttf を埋め込んだ単体動作のデモ(web/demo.html, web/compare15pt.html)を作る。"""
 import base64
 from fontTools import subset
 from fontTools.ttLib import TTFont
 
-cm = TTFont('fonts/KomojiNeta.ttf').getBestCmap()
+cm = TTFont('font/KomojiNeta.ttf').getBestCmap()
 keep = [c for c in cm if c < 0x80 or 0x3000 <= c <= 0x30FF or 0xFF00 <= c <= 0xFF5F or 0xE000 <= c <= 0xE200]
 o = subset.Options(); o.layout_features = ['*']; o.glyph_names = True
-f = subset.load_font('fonts/KomojiNeta.ttf', o)
+f = subset.load_font('font/KomojiNeta.ttf', o)
 s = subset.Subsetter(o); s.populate(unicodes=keep); s.subset(f)
 subset.save_font(f, '/tmp/KN-sub.ttf', o)
 B = base64.b64encode(open('/tmp/KN-sub.ttf', 'rb').read()).decode()
 FACE = '@font-face{font-family:KN;src:url(data:font/ttf;base64,%s) format("truetype")}' % B
 SAMPLE = 'あいうえお かきくけこ ABCabc 123 !?'
 
-demo = f'''<!doctype html><meta charset="utf-8"><title>Komoji Neta v1.0</title>
+demo = f'''<!doctype html><meta charset="utf-8"><title>Komoji Neta v1.1</title>
 <style>{FACE}
 body{{font:16px sans-serif;max-width:760px;margin:2em auto;padding:0 1em}}
 .k{{font-family:KN,monospace;font-size:48px;line-height:1.4}}
 .ref{{font-size:48px;line-height:1.4;color:#c33}}
 textarea{{width:100%;height:5em;font:inherit}}
 </style>
-<h1>Komoji Neta v1.0</h1>
+<h1>Komoji Neta v1.1</h1>
 <p id="st">フォント読み込み確認中…</p>
 <p>赤=通常フォント(比較用) / 黒=Komoji Neta 標準</p>
 <div class="ref">{SAMPLE}</div>
